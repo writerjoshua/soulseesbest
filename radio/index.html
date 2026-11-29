@@ -318,7 +318,7 @@
     .ticker-msg:last-child{margin-right:150px}
     /* In 16:9 a phone-width player is only ~200px tall, so the
        face compacts hard to fit the shape instead of stretching it */
-    .card{padding:9px 12px 6px;border-radius:10px;gap:5px;min-width:300px;min-height:168px}
+    .card{padding:9px 12px 6px;border-radius:10px;gap:5px;min-width:300px;min-height:196px}
     .wave-window{min-height:26px}
     .wave-box{min-height:26px}
     .broadcast-line{font-size:9.5px;margin-top:2px}
@@ -328,43 +328,63 @@
     .schedule-bar{padding-top:6px;font-size:10.5px;gap:6px;width:100%}
     .schedule-bar .radio-link{font-size:10.5px}
     .schedule-bar .live-clock{padding-left:6px;font-size:10.5px}
-    /* Brand row at phone width: everything shrinks together and
-       the subtitle drops out, so the name, On Air pill, and the
-       two small buttons fit one row with nothing overlapping */
-    .brand-row{gap:6px}
-    .brand-link{gap:7px}
+    /* Brand header at phone width: two rows at EVERY height, not
+       just tall portrait frames. The station name and subtitle
+       get a full row of their own, and the On Air pill and the
+       pop-out button drop to a second row — on one crowded row
+       the fixed pill and button starved the name down to a
+       sliver ("Soulst…") and it truncated. Short frames (a
+       shallow WordPress embed slot) keep the compact 16:9 face
+       below the header; only the header is two-row everywhere. */
+    .brand-row{gap:6px;flex-wrap:wrap}
+    .brand-link{gap:7px;flex:1 1 100%}
     .brand-logo{width:28px;height:28px}
-    .brand-name{font-size:11px;letter-spacing:.01em}
-    .brand-sub{display:none}
+    .brand-name{font-size:12px;letter-spacing:.02em}
+    .brand-sub{display:block;font-size:10px}
     .status-pill{font-size:8px;letter-spacing:.08em;padding:4px 6px;gap:5px}
     .pill-dot{width:6px;height:6px}
-    .popout-btn{width:24px;height:24px;min-height:24px;padding:0;gap:0}
-    .popout-label{display:none}
+    .popout-btn{margin-left:auto;width:auto;height:auto;min-height:24px;padding:3px 8px;gap:6px;flex:1 1 auto;max-width:230px}
+    .popout-label{display:inline;font-size:7.5px;letter-spacing:.04em;white-space:normal;text-align:center;line-height:1.3}
     /* Wider track-meta column: smaller art, volume, and play
        button so the status and broadcast lines stay readable */
-    .thumb-frame{width:40px;height:40px}
-    .volume-inline{flex-basis:62px;min-width:54px;gap:4px}
+    .thumb-frame{width:34px;height:34px}
+    .volume-inline{flex-basis:44px;min-width:40px;gap:4px}
     .volume-icon{display:none}
-    .play-btn{width:44px;height:44px}
+    .play-btn{width:40px;height:40px}
     .install-instructions{font-size:10.5px}
     .popout-btn svg{width:12px;height:12px}
     .thumb-frame{border-radius:7px}
     .thumb-frame.is-fallback .thumb-art{padding:0}
-    .track-title{font-size:13px}
+    .track-title{font-size:14px}
     .track-artist{font-size:11px}
     .now-row{gap:8px}
     .status-line{font-size:9.5px}
     .volume-value{display:none}
-    .play-btn svg{width:20px;height:20px}
+    .play-btn svg{width:18px;height:18px}
   }
   @media (max-width:380px){
     .card{padding:10px 10px 8px}
-    .brand-name{font-size:10.5px}
+    .brand-name{font-size:11px}
     .now-row{gap:7px}
-    .thumb-frame{width:38px;height:38px}
-    .volume-inline{flex-basis:56px;min-width:50px;gap:4px}
+    .thumb-frame{width:32px;height:32px}
+    .volume-inline{flex-basis:40px;min-width:36px;gap:4px}
     .volume-icon{display:none}
     .volume-value{display:none}
+  }
+
+  /* Short narrow portrait frames — a shallow embed slot. The
+     two-row header costs height the fixed 16:9 box never had, so
+     in a short frame the card stops holding the box: it takes the
+     frame's full width and grows to fit its content instead of
+     crushing the face (titles included) into the letterbox. The
+     episode title is clamped to two lines, so a long one wraps
+     and ellipsises rather than pushing the grown face taller
+     than the slot. The portrait face at 600px and up, landscape,
+     and desktop are untouched. Mirrored by the fw-short rules in
+     the FRAME FIT section below. */
+  @media (max-width:680px) and (orientation:portrait) and (max-height:599px){
+    .card{aspect-ratio:auto;width:100%;height:auto}
+    .track-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   }
 
   /* Rotated phone: not full screen, but bigger. In landscape the
@@ -381,6 +401,12 @@
        so the desktop minimum size does not apply here. */
     .wrap{min-width:0}
     .card{padding:16px 22px 12px;border-radius:14px;gap:11px;min-width:0;min-height:0}
+    /* Landscape is wide, so the header goes back to one row —
+       the two-row narrow header would waste the short height. */
+    .brand-row{flex-wrap:nowrap}
+    .brand-link{flex:1 1 auto}
+    .popout-btn{margin-left:auto;width:auto;height:32px;min-height:32px;padding:0 12px 0 10px;gap:7px;flex:none;max-width:none}
+    .popout-label{display:inline;font-size:10px;letter-spacing:.08em;white-space:nowrap;text-align:left;line-height:1}
     .brand-logo{width:46px;height:46px}
     .brand-name{font-size:18px}
     .brand-sub{font-size:12.5px;margin-top:3px}
@@ -438,9 +464,12 @@
      squeezed into the corner of it. Short portrait frames — a
      shallow embed slot, a small window — keep the compact 16:9
      face above: the min-height gate below is what decides, so a
-     short frame never gets a tall card forced into it. Landscape,
-     desktop, fullscreen, and the pop-out keep the 16:9 face
-     exactly as they were. */
+     short frame never gets a tall card forced into it. The one
+     piece every narrow frame shares, tall or short, is the
+     two-row header: it lives in the compact block above (and in
+     the fw-narrow rules), so the station name is never truncated
+     in a shallow embed. Landscape, desktop, fullscreen, and the
+     pop-out keep the 16:9 face exactly as they were. */
   @media (max-width:680px) and (orientation:portrait) and (min-height:600px){
     .card{aspect-ratio:auto;width:100%;height:min(620px,calc(100dvh - 44px));min-width:0;min-height:0;padding:16px 16px 12px;gap:12px;border-radius:14px}
     /* Two-row header: the station name and subtitle get a full
@@ -492,8 +521,13 @@
      instead of media queries. The small script at the end of the
      body measures the frame this page is actually sitting in and
      sets these classes on <html>:
-       fw-narrow   the effective width is phone-sized (<= 680px)
+       fw-narrow   the effective width is phone-sized (<= 680px);
+                   its header is two-row at any frame height, so a
+                   short embed slot never truncates the station name
        fw-portrait phone-sized, tall, and taller than wide
+       fw-short    phone-sized portrait under 600px tall — the
+                   card grows to fit its content there instead of
+                   holding the fixed 16:9 box
        embed-fit   the frame is WIDER than the device's own screen
                    (a fixed-width embed slot on a phone — the frame
                    reports a desktop width, so no media query ever
@@ -509,7 +543,7 @@
      Values mirror the media-query blocks on purpose: the two
      paths must never drift into two different faces. */
   html.fw-narrow .wrap{min-width:0}
-  html.fw-narrow .card{padding:9px 12px 6px;border-radius:10px;gap:5px;min-width:300px;min-height:168px}
+  html.fw-narrow .card{padding:9px 12px 6px;border-radius:10px;gap:5px;min-width:300px;min-height:196px}
   html.embed-fit .card{min-width:0}
   html.fw-narrow .wave-window,html.fw-narrow .wave-box{min-height:26px}
   html.fw-narrow .schedule-bar{flex-wrap:nowrap;padding-top:6px;font-size:10.5px;gap:6px;width:100%}
@@ -520,29 +554,37 @@
   html.fw-narrow .ticker-copy{white-space:nowrap}
   html.fw-narrow .ticker-msg{margin-right:150px}
   html.fw-narrow .ticker-msg:last-child{margin-right:150px}
-  html.fw-narrow .brand-row{gap:6px}
-  html.fw-narrow .brand-link{gap:7px}
+  html.fw-narrow .brand-row{gap:6px;flex-wrap:wrap}
+  html.fw-narrow .brand-link{gap:7px;flex:1 1 100%}
   html.fw-narrow .brand-logo{width:28px;height:28px}
-  html.fw-narrow .brand-name{font-size:11px;letter-spacing:.01em}
-  html.fw-narrow .brand-sub{display:none}
+  html.fw-narrow .brand-name{font-size:12px;letter-spacing:.02em}
+  html.fw-narrow .brand-sub{display:block;font-size:10px}
   html.fw-narrow .status-pill{font-size:8px;letter-spacing:.08em;padding:4px 6px;gap:5px}
   html.fw-narrow .pill-dot{width:6px;height:6px}
-  html.fw-narrow .popout-btn{width:24px;height:24px;min-height:24px;padding:0;gap:0}
-  html.fw-narrow .popout-label{display:none}
+  html.fw-narrow .popout-btn{margin-left:auto;width:auto;height:auto;min-height:24px;padding:3px 8px;gap:6px;flex:1 1 auto;max-width:230px}
+  html.fw-narrow .popout-label{display:inline;font-size:7.5px;letter-spacing:.04em;white-space:normal;text-align:center;line-height:1.3}
   html.fw-narrow .popout-btn svg{width:12px;height:12px}
   html.fw-narrow .now-row{gap:8px}
-  html.fw-narrow .thumb-frame{width:40px;height:40px;border-radius:7px}
-  html.fw-narrow .track-title{font-size:13px;line-height:1.2}
+  html.fw-narrow .thumb-frame{width:34px;height:34px;border-radius:7px}
+  html.fw-narrow .track-title{font-size:14px;line-height:1.2}
   html.fw-narrow .track-artist{font-size:11px;margin-top:2px}
   html.fw-narrow .status-line{font-size:9.5px;margin-top:2px}
   html.fw-narrow .broadcast-line{font-size:9.5px;margin-top:2px}
   html.fw-narrow .chapter-line{font-size:11px}
-  html.fw-narrow .volume-inline{flex-basis:62px;min-width:54px;gap:4px}
+  html.fw-narrow .volume-inline{flex-basis:44px;min-width:40px;gap:4px}
   html.fw-narrow .volume-icon{display:none}
   html.fw-narrow .volume-value{display:none}
-  html.fw-narrow .play-btn{width:44px;height:44px}
-  html.fw-narrow .play-btn svg{width:20px;height:20px}
+  html.fw-narrow .play-btn{width:40px;height:40px}
+  html.fw-narrow .play-btn svg{width:18px;height:18px}
   html.fw-narrow .card.has-chapters .wave-window,html.fw-narrow .card.has-chapters .wave-box{min-height:74px}
+
+  /* Short narrow portrait frame (a shallow embed slot): mirror of
+     the max-height:599px media block above — the card grows to
+     fit its content instead of holding the fixed 16:9 box, and
+     the episode title clamps to two lines. Never coexists with
+     fw-portrait (their height gates are disjoint). */
+  html.fw-short .card{aspect-ratio:auto;width:100%;height:auto}
+  html.fw-short .track-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   html.fw-portrait .card{aspect-ratio:auto;width:100%;height:min(620px,calc(100dvh - 44px));min-width:0;min-height:0;padding:16px 16px 12px;gap:12px;border-radius:14px}
   html.fw-portrait .brand-row{gap:8px 10px;flex-wrap:wrap}
@@ -583,6 +625,101 @@
      left edge). The cap variable is set by the frame-fit script;
      without it the stage is simply full width. */
   html.embed-fit .wrap{width:var(--device-w,100%);min-width:0}
+
+  /* ==== TITLE-FIRST HEADER ======================================
+     The station title is the main element of the header row.
+     The Off Air pill and the Pop Out button are secondary
+     controls: compact, and fluid — they size to their text at a
+     small scale and shrink (the Pop Out label ellipsises) when
+     the row gets tight, instead of holding fixed chunky sizes
+     that crowd the title out. These rules sit last so they hold
+     across every layout above — desktop, compact, portrait,
+     landscape, and the frame-fit classes alike. */
+  .brand-link{flex:1 1 auto;min-width:0}
+  .brand-logo{width:48px;height:48px}
+  .brand-name{font-size:clamp(21px,2.4vw,27px);line-height:1.08;letter-spacing:.03em}
+  .brand-sub{font-size:12.5px}
+  .status-pill{font-size:8.5px;letter-spacing:.1em;padding:4px 8px;gap:5px}
+  .pill-dot{width:6px;height:6px}
+  .popout-btn{height:26px;min-height:26px;padding:0 9px 0 8px;gap:5px;flex:0 1 auto;min-width:0}
+  .popout-btn svg{width:12px;height:12px}
+  .popout-label{font-size:8.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-width:680px){
+    .brand-logo{width:34px;height:34px}
+    .brand-name{font-size:17px}
+    .brand-sub{font-size:10.5px}
+    .status-pill{font-size:7.5px;padding:3px 6px}
+    .popout-btn{height:22px;min-height:22px;padding:2px 7px;flex:0 1 auto;max-width:calc(100% - 72px)}
+    .popout-label{font-size:7px;white-space:nowrap}
+  }
+  html.fw-narrow .brand-logo{width:34px;height:34px}
+  html.fw-narrow .brand-name{font-size:17px}
+  html.fw-narrow .brand-sub{font-size:10.5px}
+  html.fw-narrow .status-pill{font-size:7.5px;padding:3px 6px}
+  html.fw-narrow .popout-btn{height:22px;min-height:22px;padding:2px 7px;flex:0 1 auto;max-width:calc(100% - 72px)}
+  html.fw-narrow .popout-label{font-size:7px;white-space:nowrap}
+  @media (max-width:680px) and (orientation:portrait) and (min-height:600px){
+    .brand-logo{width:44px;height:44px}
+    .brand-name{font-size:19px}
+    .status-pill{font-size:7.5px;padding:3px 7px}
+    .popout-btn{height:24px;min-height:24px;padding:3px 8px;max-width:calc(100% - 80px)}
+    .popout-label{font-size:7.5px}
+  }
+  html.fw-portrait .brand-logo{width:44px;height:44px}
+  html.fw-portrait .brand-name{font-size:19px}
+  html.fw-portrait .status-pill{font-size:7.5px;padding:3px 7px}
+  html.fw-portrait .popout-btn{height:24px;min-height:24px;padding:3px 8px;flex:0 1 auto;max-width:calc(100% - 80px)}
+  html.fw-portrait .popout-label{font-size:7.5px;white-space:nowrap}
+  html.fw-portrait .popout-btn svg{width:12px;height:12px}
+  @media (orientation:landscape) and (max-height:620px){
+    .brand-logo{width:48px;height:48px}
+    .brand-name{font-size:22px}
+    .status-pill{font-size:8.5px;padding:4px 8px}
+    .pill-dot{width:6px;height:6px}
+    .popout-btn{height:26px;min-height:26px;padding:0 9px 0 8px;flex:0 1 auto;max-width:none}
+    .popout-label{font-size:8.5px}
+  }
+
+  /* ==== POP-OUT UNDER THE VISUALIZATION + FLUID EPISODE TITLE ====
+     The Pop Out button no longer sits in the header: it lives in
+     its own slim row directly beneath the signal window, aligned
+     to the right edge, so the header is just the station title
+     and the On Air pill. The row is a normal flex child of the
+     card — the signal window above it is the flexible row, so it
+     gives up the little height the button needs. In fullscreen
+     and pseudo-fullscreen the whole row goes away with the
+     button, so captures stay clean. These rules sit last so they
+     hold across every layout above. */
+  .popout-row{display:flex;justify-content:flex-end;align-items:center;flex:none;margin:-6px 0 -6px}
+  .popout-row .popout-btn{margin-left:0}
+  :fullscreen .popout-row{display:none !important}
+  :-webkit-full-screen .popout-row{display:none !important}
+  .wrap.pseudo-fs .popout-row{display:none !important}
+  @media (max-width:680px){
+    .popout-row{margin:-1px 0 -1px}
+    .popout-row .popout-btn{max-width:100%}
+  }
+  html.fw-narrow .popout-row{margin:-1px 0 -1px}
+  html.fw-narrow .popout-row .popout-btn{max-width:100%}
+
+  /* The episode title scales with the window instead of holding
+     one fixed size until a breakpoint swaps it: a clamp() with a
+     viewport-width middle term, so the title is full size on a
+     wide screen and shrinks smoothly as the window narrows — in
+     the compact face, the portrait face, and short landscape
+     alike. The caps keep each layout's established maximum. */
+  .track-title{font-size:clamp(13px, 1.4vw, 17px)}
+  @media (max-width:680px){
+    .track-title{font-size:clamp(11px, 3.6vw, 14px)}
+  }
+  html.fw-narrow .track-title{font-size:clamp(11px, 3.6vw, 14px)}
+  @media (max-width:680px) and (orientation:portrait) and (min-height:600px){
+    .track-title{font-size:clamp(13px, 4.6vw, 19px)}
+  }
+  html.fw-portrait .track-title{font-size:clamp(13px, 4.6vw, 19px)}
+  @media (orientation:landscape) and (max-height:620px){
+    .track-title{font-size:clamp(14px, 2.4vw, 20px)}
+  }
 </style>
 </head>
 <body>
@@ -600,10 +737,6 @@
         <span class="pill-dot" id="pillDot"></span>
         <span id="onairText">LIVE</span>
       </span>
-      <button class="popout-btn" id="popoutBtn" type="button" aria-label="Pop Out Player to Listen in Background — opens in an 800 by 480 window" title="Pop Out Player to Listen in Background">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
-        <span class="popout-label">Pop Out Player to Listen in Background</span>
-      </button>
     </div>
 
     <div class="wave-window" id="waveWindow" aria-hidden="true">
@@ -611,6 +744,13 @@
         <canvas class="scope-canvas" id="scopeCanvas"></canvas>
         <span class="wave-label">soulseesbest</span>
       </div>
+    </div>
+
+    <div class="popout-row">
+      <button class="popout-btn" id="popoutBtn" type="button" aria-label="Pop Out Player to Listen in Background — opens in an 800 by 480 window" title="Pop Out Player to Listen in Background">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+        <span class="popout-label">Pop Out Player to Listen in Background</span>
+      </button>
     </div>
 
     <div class="now-row">
@@ -667,7 +807,9 @@
    measures the frame (and, through screen.width, the device
    behind an over-wide frame) and sets the classes the FRAME FIT
    styles at the end of the stylesheet respond to:
-     fw-narrow / fw-portrait — the effective width is phone-sized
+     fw-narrow / fw-portrait / fw-short — the effective width is
+       phone-sized (fw-short marks a shallow portrait frame, under
+       600px tall, where the card grows to fit instead of 16:9)
      embed-fit + --device-w  — the frame is wider than the phone's
        own screen, so the stage is capped to the screen's width
    It re-measures on resize, rotation, and fullscreen changes, so
@@ -694,6 +836,7 @@
     var narrow = effW > 0 && effW <= 680;
     root.classList.toggle('fw-narrow', narrow);
     root.classList.toggle('fw-portrait', narrow && frameH >= 600 && frameH > effW);
+    root.classList.toggle('fw-short', narrow && frameH > 0 && frameH < 600 && frameH > effW);
   }
   fit();
   window.addEventListener('resize', fit);
@@ -1304,30 +1447,6 @@
      playing (only its position in the order is updated), and the
      face lands on the live broadcast position in the new
      rotation (see applyLivePosition). */
-  /* The Listening Party returns every other episode: the newest
-     episode whose title says Listening Party is lifted out of its
-     feed position and dealt back in after every other episode, so
-     the rotation alternates episode, Party, episode, Party — and
-     wraps cleanly, Party after the last episode too. The newest
-     Party-titled episode wins; any older one stays a regular
-     episode. No feed changes are needed: the interleave is rebuilt
-     from the episode list on every feed read, so it holds across
-     re-checks. With no Listening Party in the feed, or with
-     nothing else to alternate with, the rotation is untouched. */
-  function interleaveListeningParty(episodes){
-    var partyIdx = -1;
-    for (var i = 0; i < episodes.length; i++){
-      if (/(listening party)/i.test(episodes[i].title || '')){ partyIdx = i; break; }
-    }
-    if (partyIdx < 0) return episodes;
-    var party = episodes[partyIdx];
-    var rest = [];
-    for (var j = 0; j < episodes.length; j++){ if (j !== partyIdx) rest.push(episodes[j]); }
-    if (!rest.length) return episodes;
-    var out = [];
-    for (var k = 0; k < rest.length; k++){ out.push(rest[k]); out.push(party); }
-    return out;
-  }
   function setTracks(newTracks){
     var currentSrc = (tracks[index] && tracks[index].src) || '';
     tracks = newTracks;
@@ -1379,7 +1498,7 @@
       for (var i = 0; i < episodes.length; i++) key += episodes[i].src + '|';
       if (key === feedEpisodeKey){ updateRotationUI(); return; }
       feedEpisodeKey = key;
-      setTracks(interleaveListeningParty(episodes));
+      setTracks(episodes);
       /* Probe anything the feed gave no duration for, so the
          rotation list and ticker stay exact. */
       probeDurations(function(){ updateRotationUI(); updateBroadcastLine(); });
