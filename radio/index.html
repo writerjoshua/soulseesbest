@@ -720,6 +720,46 @@
   @media (orientation:landscape) and (max-height:620px){
     .track-title{font-size:clamp(14px, 2.4vw, 20px)}
   }
+
+  /* ==== MINI STRIP — SMALLEST HEIGHTS ============================
+     When the window (or the embed frame) gets really short —
+     300px tall or less — there is no honest way to stack the
+     header, the signal window, the track row, and the ticker,
+     so the face stops stacking and collapses to a single slim
+     strip holding only what a listener needs at that size: the
+     track's artwork image, the On Air / Off Air pill, and the
+     play button. Everything else — the station name and
+     subtitle, the signal window, the pop-out row, the track
+     title and its lines, the volume slider, and the ticker —
+     is hidden outright, not squeezed. The two rows that hold
+     the three survivors dissolve (display:contents) so the
+     card's single flex row can order them directly: image,
+     pill, then the play button pinned to the right edge. The
+     gate is height only, at any width or orientation; taller
+     windows never see this. Mirrored by the fw-mini rules
+     below, set by the frame-fit script for frames whose own
+     viewport disagrees with the box they were given. These
+     rules sit last so they hold over every layout above. */
+  @media (max-height:300px){
+    .wrap{min-width:0;padding:10px;gap:0}
+    .card{aspect-ratio:auto;width:100%;height:auto;min-width:0;min-height:0;padding:8px 12px;border-radius:10px;flex-direction:row;align-items:center;gap:12px}
+    .brand-row,.now-row{display:contents}
+    .brand-link,.wave-window,.popout-row,.schedule-bar,.track-meta,.volume-inline{display:none}
+    .art-wrap{order:1}
+    .status-pill{order:2}
+    .thumb-frame{width:48px;height:48px;border-radius:8px}
+    .play-btn{order:3;width:44px;height:44px;margin-left:auto}
+    .play-btn svg{width:20px;height:20px}
+  }
+  html.fw-mini .wrap{min-width:0;padding:10px;gap:0}
+  html.fw-mini .card{aspect-ratio:auto;width:100%;height:auto;min-width:0;min-height:0;padding:8px 12px;border-radius:10px;flex-direction:row;align-items:center;gap:12px}
+  html.fw-mini .brand-row,html.fw-mini .now-row{display:contents}
+  html.fw-mini .brand-link,html.fw-mini .wave-window,html.fw-mini .popout-row,html.fw-mini .schedule-bar,html.fw-mini .track-meta,html.fw-mini .volume-inline{display:none}
+  html.fw-mini .art-wrap{order:1}
+  html.fw-mini .status-pill{order:2}
+  html.fw-mini .thumb-frame{width:48px;height:48px;border-radius:8px}
+  html.fw-mini .play-btn{order:3;width:44px;height:44px;margin-left:auto}
+  html.fw-mini .play-btn svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -810,6 +850,9 @@
      fw-narrow / fw-portrait / fw-short — the effective width is
        phone-sized (fw-short marks a shallow portrait frame, under
        600px tall, where the card grows to fit instead of 16:9)
+     fw-mini — the frame is 300px tall or less, at any width:
+       the face collapses to just the artwork, the On Air pill,
+       and the play button
      embed-fit + --device-w  — the frame is wider than the phone's
        own screen, so the stage is capped to the screen's width
    It re-measures on resize, rotation, and fullscreen changes, so
@@ -837,6 +880,9 @@
     root.classList.toggle('fw-narrow', narrow);
     root.classList.toggle('fw-portrait', narrow && frameH >= 600 && frameH > effW);
     root.classList.toggle('fw-short', narrow && frameH > 0 && frameH < 600 && frameH > effW);
+    /* Height only, at any width: at 300px tall or less the face
+       collapses to the mini strip (artwork, pill, play button). */
+    root.classList.toggle('fw-mini', frameH > 0 && frameH <= 300);
   }
   fit();
   window.addEventListener('resize', fit);
